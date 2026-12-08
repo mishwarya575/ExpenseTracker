@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>Smart Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="auth-screen" id="auth-screen">
+    <section class="auth-intro" aria-labelledby="intro-title">
+      <a class="brand brand-light" href="#" aria-label="Smart Expense Tracker home">
+        <span class="brand-mark" aria-hidden="true">ET</span>
+        <span>Expense<span class="brand-accent">Wise</span></span>
+      </a>
+      <div class="intro-copy">
+        <p class="eyebrow">YOUR MONEY, IN FOCUS</p>
+        <h1 id="intro-title">Make every rupee count.</h1>
+        <p class="intro-description">
+          A calmer way to understand your spending, plan ahead, and stay on top
+          of your financial goals.
+        </p>
+        <div class="intro-points">
+          <div class="intro-point">
+            <span class="point-mark" aria-hidden="true">01</span>
+            <span><strong>See the full picture</strong><small>Income, expenses, and balance together</small></span>
+          </div>
+          <div class="intro-point">
+            <span class="point-mark" aria-hidden="true">02</span>
+            <span><strong>Build better habits</strong><small>Understand categories and monthly trends</small></span>
+          </div>
+          <div class="intro-point">
+            <span class="point-mark" aria-hidden="true">03</span>
+            <span><strong>Plan with confidence</strong><small>Keep an eye on your budget</small></span>
+          </div>
+        </div>
+      </div>
+      <p class="intro-footer">Simple tools for a clearer view of your finances.</p>
+    </section>
+
+    <section class="auth-content" aria-labelledby="login-title">
+      <div class="auth-card">
+        <div class="auth-mobile-brand">
+          <span class="brand-mark" aria-hidden="true">ET</span>
+          <span>Expense<span class="brand-accent">Wise</span></span>
+        </div>
+        <p class="eyebrow">WELCOME BACK</p>
+        <h2 id="login-title">Sign in to your account</h2>
+        <p class="form-intro">Enter your details to continue to your dashboard.</p>
+
+        <p class="form-message" id="auth-message" role="status" aria-live="polite" hidden></p>
+
+        <form id="login-form" class="form-stack" method="post" action="/api/login">
+          <label for="login-email">Email address</label>
+          <input id="login-email" name="email" type="email" autocomplete="email"
+                 placeholder="you@example.com" maxlength="254" required>
+
+          <div class="label-row">
+            <label for="login-password">Password</label>
+          </div>
+          <input id="login-password" name="password" type="password"
+                 autocomplete="current-password" placeholder="Enter your password"
+                 minlength="8" maxlength="128" required>
+
+          <button class="button button-primary button-wide" type="submit">
+            Sign in <span aria-hidden="true" class="button-arrow">→</span>
+          </button>
+        </form>
+
+        <details class="register-details">
+          <summary>New to ExpenseWise? <span>Create an account</span></summary>
+          <form id="register-form" class="form-stack register-form"
+                method="post" action="/api/register">
+            <label for="register-name">Full name</label>
+            <input id="register-name" name="fullName" type="text"
+                   autocomplete="name" placeholder="Your name" maxlength="100" required>
+
+            <label for="register-email">Email address</label>
+            <input id="register-email" name="email" type="email"
+                   autocomplete="email" placeholder="you@example.com"
+                   maxlength="254" required>
+
+            <label for="register-password">Password</label>
+            <input id="register-password" name="password" type="password"
+                   autocomplete="new-password" placeholder="At least 8 characters"
+                   minlength="8" maxlength="128" required>
+
+            <button class="button button-primary button-wide" type="submit">
+              Create account
+            </button>
+          </form>
+        </details>
+        <p class="auth-note">Your account is private. Your financial data stays yours.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="dashboard-shell" id="dashboard-view" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand brand-light sidebar-brand" href="#overview"
+         aria-label="ExpenseWise dashboard">
+        <span class="brand-mark" aria-hidden="true">ET</span>
+        <span>Expense<span class="brand-accent">Wise</span></span>
+      </a>
+
+      <p class="sidebar-label">WORKSPACE</p>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a class="nav-link is-active" href="#overview"><span class="nav-marker"></span>Overview</a>
+        <a class="nav-link" href="#transactions-section"><span class="nav-marker"></span>Transactions</a>
+        <a class="nav-link" href="#reports-section"><span class="nav-marker"></span>Reports</a>
+        <a class="nav-link" href="#budget-section"><span class="nav-marker"></span>Budgets</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <span class="tip-mark" aria-hidden="true">i</span>
+          <p>Small steps add up. Review your spending regularly to keep your plans on track.</p>
+        </div>
+        <div class="sidebar-user">
+          <span class="avatar" id="user-avatar" aria-hidden="true">U</span>
+          <span class="sidebar-user-copy">
+            <strong id="sidebar-user-name">Your account</strong>
+            <small id="sidebar-user-email">Signed in</small>
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="dashboard-main" id="overview">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menu-button" type="button"
+                aria-label="Toggle navigation" aria-expanded="false">
+          <span class="menu-lines" aria-hidden="true"></span>
+        </button>
+        <div class="topbar-spacer"></div>
+        <span class="topbar-label">PERSONAL FINANCE</span>
+        <button class="button button-quiet" id="logout-button" type="button">Log out</button>
+      </header>
+
+      <div class="dashboard-content">
+        <section class="welcome-row">
+          <div>
+            <p class="eyebrow">YOUR OVERVIEW</p>
+            <h1>Good to see you, <span id="welcome-name">there</span></h1>
+            <p class="muted">Here’s a clear view of your money.</p>
+          </div>
+          <button class="button button-primary" id="add-transaction-button" type="button">
+            <span class="plus-mark" aria-hidden="true">+</span> Add transaction
+          </button>
+        </section>
+
+        <p class="dashboard-message" id="dashboard-message" role="status"
+           aria-live="polite" hidden></p>
+
+        <section class="summary-grid" aria-label="Account summary">
+          <article class="summary-card balance-card">
+            <div class="summary-heading">
+              <span class="summary-icon balance-icon" aria-hidden="true">B</span>
+              <span class="summary-label">Available balance</span>
+            </div>
+            <p class="summary-value" id="available-balance">—</p>
+            <p class="summary-footnote">Income minus expenses</p>
+          </article>
+          <article class="summary-card">
+            <div class="summary-heading">
+              <span class="summary-icon income-icon" aria-hidden="true">+</span>
+              <span class="summary-label">Total income</span>
+            </div>
+            <p class="summary-value" id="total-income">—</p>
+            <p class="summary-footnote">For the selected month</p>
+          </article>
+          <article class="summary-card">
+            <div class="summary-heading">
+              <span class="summary-icon expense-icon" aria-hidden="true">−</span>
+              <span class="summary-label">Total expenses</span>
+            </div>
+            <p class="summary-value" id="total-expenses">—</p>
+            <p class="summary-footnote">For the selected month</p>
+          </article>
+          <article class="summary-card">
+            <div class="summary-heading">
+              <span class="summary-icon budget-icon" aria-hidden="true">%</span>
+              <span class="summary-label">Monthly budget</span>
+            </div>
+            <p class="summary-value" id="budget-progress">—</p>
+            <p class="summary-footnote" id="budget-caption">Set a budget to track progress</p>
+          </article>
+        </section>
+
+        <section class="panel transactions-panel" id="transactions-section"
+                 aria-labelledby="transactions-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">ACTIVITY</p>
+              <h2 id="transactions-title">Transaction history</h2>
+            </div>
+            <label class="month-select-label" for="report-month">Month
+              <input id="report-month" name="month" type="month">
+            </label>
+          </div>
+
+          <form class="filter-bar" id="transaction-filter-form" method="post">
+            <label class="search-field" for="transaction-search">
+              <span class="visually-hidden">Search transactions</span>
+              <span class="search-mark" aria-hidden="true"></span>
+              <input id="transaction-search" name="search" type="search"
+                     placeholder="Search transactions">
+            </label>
+            <label class="filter-field" for="category-filter">
+              <span class="visually-hidden">Filter by category</span>
+              <select id="category-filter" name="category">
+                <option value="">All categories</option>
+              </select>
+            </label>
+            <label class="filter-field date-filter" for="date-from">
+              <span class="visually-hidden">From date</span>
+              <input id="date-from" name="from" type="date" aria-label="From date">
+            </label>
+            <label class="filter-field date-filter" for="date-to">
+              <span class="visually-hidden">To date</span>
+              <input id="date-to" name="to" type="date" aria-label="To date">
+            </label>
+            <button class="button button-outline button-small" type="reset">Clear</button>
+          </form>
+
+          <div class="table-wrap">
+            <table class="transaction-table">
+              <thead>
+                <tr>
+                  <th scope="col">Transaction</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Type</th>
+                  <th scope="col" class="amount-heading">Amount</th>
+                  <th scope="col"><span class="visually-hidden">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="transaction-table-body">
+                <tr class="empty-row">
+                  <td colspan="6">Your transactions will appear here.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="lower-grid">
+          <section class="panel chart-panel" id="reports-section"
+                   aria-labelledby="reports-title">
+            <div class="panel-heading compact-heading">
+              <div>
+                <p class="eyebrow">SPENDING BREAKDOWN</p>
+                <h2 id="reports-title">Expenses by category</h2>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="category-chart" role="img"
+                      aria-label="Monthly expenses grouped by category">
+                Category expense chart.
+              </canvas>
+              <p class="chart-empty" id="category-chart-empty">
+                Add expenses to see your category breakdown.
+              </p>
+            </div>
+            <ul class="chart-legend" id="category-legend" aria-label="Expense categories"></ul>
+          </section>
+
+          <section class="panel budget-panel" id="budget-section"
+                   aria-labelledby="budget-title">
+            <div class="panel-heading compact-heading">
+              <div>
+                <p class="eyebrow">PLAN AHEAD</p>
+                <h2 id="budget-title">Monthly budget</h2>
+              </div>
+            </div>
+            <p class="muted budget-description">
+              Set an overall limit for your monthly expenses.
+            </p>
+            <form class="budget-form" id="budget-form"
+                  method="post" action="/api/budget">
+              <label for="budget-month">Budget month</label>
+              <input id="budget-month" name="month" type="month" required>
+              <label for="budget-amount">Monthly limit</label>
+              <div class="amount-input">
+                <span aria-hidden="true">₹</span>
+                <input id="budget-amount" name="amount" type="number"
+                       min="0.01" max="9999999999.99" step="0.01"
+                       placeholder="0.00" required>
+              </div>
+              <button class="button button-outline button-wide" type="submit">
+                Save budget
+              </button>
+            </form>
+            <div class="budget-status" id="budget-status" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="transaction-dialog" id="transaction-dialog"
+          aria-labelledby="transaction-dialog-title">
+    <form class="dialog-form" id="transaction-form"
+          method="post" action="/api/transactions">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">TRANSACTION</p>
+          <h2 id="transaction-dialog-title">Add transaction</h2>
+        </div>
+        <button class="icon-button dialog-close" id="close-transaction-dialog"
+                type="button" aria-label="Close dialog">×</button>
+      </div>
+      <input id="transaction-id" name="transactionId" type="hidden">
+
+      <label for="transaction-type">Type</label>
+      <select id="transaction-type" name="type" required>
+        <option value="">Choose income or expense</option>
+        <option value="INCOME">Income</option>
+        <option value="EXPENSE">Expense</option>
+      </select>
+
+      <label for="transaction-amount">Amount</label>
+      <div class="amount-input">
+        <span aria-hidden="true">₹</span>
+        <input id="transaction-amount" name="amount" type="number"
+               min="0.01" max="9999999999.99" step="0.01"
+               placeholder="0.00" required>
+      </div>
+
+      <label for="transaction-category">Category</label>
+      <select id="transaction-category" name="categoryId" required>
+        <option value="">Choose a category</option>
+      </select>
+
+      <label for="transaction-date">Date</label>
+      <input id="transaction-date" name="transactionDate" type="date" required>
+
+      <label for="transaction-description">Description <span class="optional-label">Optional</span></label>
+      <input id="transaction-description" name="description" type="text"
+             maxlength="255" placeholder="Add a note">
+
+      <div class="dialog-actions">
+        <button class="button button-outline" id="cancel-transaction"
+                type="button">Cancel</button>
+        <button class="button button-primary" id="save-transaction-button"
+                type="submit">Save transaction</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
